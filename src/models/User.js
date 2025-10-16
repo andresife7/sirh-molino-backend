@@ -5,6 +5,9 @@ import bcrypt from 'bcryptjs';
 const UserSchema = new mongoose.Schema({
     email: { type: String, required: true, unique: true, lowercase: true },
     password: { type: String, required: true },
+    // --- AÑADIR ESTOS DOS CAMPOS ---
+    resetPasswordToken: String,
+    resetPasswordExpire: Date,
 });
 
 // Middleware que se ejecuta ANTES de guardar un usuario
